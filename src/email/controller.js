@@ -1,6 +1,6 @@
 const { sendMailQueue } = require("../utils/queue/queue");
 const { makeRandomEmail } = require("./helper");
-
+const { DEFAULT_JOB_OPTIONS } = require("../utils/queue/constant");
 const sendMail = async (req, res) => {
   try {
     const { subject, content } = req.body;
@@ -26,7 +26,11 @@ const sendMailToQueue = async ({ subject, content }) => {
       subject,
       content,
     };
-    jobs.push({ name: `Send-Mail-to-${toMail}`, data: job });
+    jobs.push({
+      name: `Send-Mail-to-${toMail}`,
+      data: job,
+      options: DEFAULT_JOB_OPTIONS,
+    });
   }
   await sendMailQueue.addBulk(jobs);
 };
